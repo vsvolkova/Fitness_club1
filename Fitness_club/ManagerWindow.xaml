@@ -1,0 +1,283 @@
+﻿<Window x:Class="Fitness_club.ManagerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Fitness_club"
+        mc:Ignorable="d"
+        Title="Окно менеджера" Height="800" Width="1500"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        MinWidth="1450" MinHeight="800">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="PrimaryColor" Color="#FF274064"/>
+        <SolidColorBrush x:Key="PrimaryDark" Color="#FF1C2F4B"/>
+        <SolidColorBrush x:Key="PrimaryLight" Color="#FF3A5A8A"/>
+        <SolidColorBrush x:Key="AccentColor" Color="#FF6B35"/>
+        <SolidColorBrush x:Key="AccentDark" Color="#E55A2B"/>
+        <SolidColorBrush x:Key="BackgroundPrimary" Color="#F8F9FA"/>
+        <SolidColorBrush x:Key="BackgroundSecondary" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#333333"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#666666"/>
+        <SolidColorBrush x:Key="BorderColor" Color="#E0E0E0"/>
+        <SolidColorBrush x:Key="ErrorColor" Color="#D32F2F"/>
+
+        <Style x:Key="NavButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource BackgroundSecondary}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="15,0,0,0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{StaticResource BorderColor}"
+                                BorderThickness="0,0,0,1">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" 
+                                              VerticalAlignment="Center"
+                                              Margin="20,0"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource PrimaryLight}"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="{StaticResource PrimaryColor}"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="TitleButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Width" Value="45"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="3">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#20FFFFFF"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#40FFFFFF"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="AdaptiveTitleText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Style.Triggers>
+                <Trigger Property="TextBlock.FontSize" Value="14">
+                    <Trigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="FontSize" To="16" Duration="0:0:0.2"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.EnterActions>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="{StaticResource BackgroundPrimary}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" 
+                Background="{StaticResource PrimaryColor}" 
+                MouseDown="TitleBar_MouseDown">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" 
+                            Orientation="Horizontal" 
+                            VerticalAlignment="Center" 
+                            Margin="15,0">
+                    <Image Source="pack://application:,,,/images/logo1.png" 
+                           Width="30" 
+                           Height="30" 
+                           Margin="0,0,10,0"/>
+                    <TextBlock Text="Фитнес-клуб - Менеджер" 
+                               Foreground="White" 
+                               FontSize="14" 
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" 
+                            Orientation="Horizontal" 
+                            VerticalAlignment="Center">
+                    <Button x:Name="btnMinimize" 
+                            Content="_" 
+                            Style="{StaticResource TitleButtonStyle}"
+                            Click="MinimizeButton_Click"
+                            ToolTip="Свернуть"/>
+                    <Button x:Name="btnMaximize" 
+                            Content="□" 
+                            Style="{StaticResource TitleButtonStyle}"
+                            Click="MaximizeButton_Click"
+                            ToolTip="Развернуть"/>
+                    <Button x:Name="btnClose" 
+                            Content="✕" 
+                            Click="CloseButton_Click"
+                            Background="{StaticResource AccentColor}"
+                            ToolTip="Закрыть">
+                        <Button.Style>
+                            <Style TargetType="{x:Type Button}" BasedOn="{StaticResource TitleButtonStyle}">
+                                <Setter Property="Background" Value="{StaticResource AccentColor}"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="{StaticResource AccentDark}"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250" MinWidth="220"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0" Background="{StaticResource BackgroundSecondary}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" 
+                        Background="{StaticResource PrimaryLight}" 
+                        Height="100"
+                        Padding="15">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="UserInfoTextBlock"
+                                   Text="Менеджер"
+                                   Foreground="White" 
+                                   FontSize="14" 
+                                   FontWeight="SemiBold"
+                                   TextWrapping="Wrap"
+                                   TextAlignment="Center"
+                                   Margin="0,0,0,5"/>
+                        <Button x:Name="btnLogout" 
+                                Content="Выйти" 
+                                Background="Transparent"
+                                Foreground="White"
+                                BorderBrush="White"
+                                BorderThickness="1"
+                                Height="30"
+                                FontSize="12"
+                                FontWeight="SemiBold"
+                                Margin="0,5,0,0"
+                                Padding="15,0"
+                                Click="LogoutButton_Click"
+                                Cursor="Hand">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Background" Value="Transparent"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                    <Setter Property="BorderBrush" Value="White"/>
+                                    <Setter Property="BorderThickness" Value="1"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}" 
+                                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                                        CornerRadius="4">
+                                                    <ContentPresenter HorizontalAlignment="Center" 
+                                                                      VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="#20FFFFFF"/>
+                                            <Setter Property="Foreground" Value="White"/>
+                                        </Trigger>
+                                        <Trigger Property="IsPressed" Value="True">
+                                            <Setter Property="Background" Value="#40FFFFFF"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Grid.Row="1" Margin="0">
+                    <Button x:Name="btnClients" 
+                            Content="👥 Клиенты" 
+                            Style="{StaticResource NavButtonStyle}"
+                            Click="BtnClients_Click"/>
+                    <Button x:Name="btnMemberships" 
+                            Content="🎫 Абонементы" 
+                            Style="{StaticResource NavButtonStyle}"
+                            Click="BtnMemberships_Click"/>
+                    <Button x:Name="btnTrainerBooking" 
+                            Content="📅 Запись к тренеру" 
+                            Style="{StaticResource NavButtonStyle}"
+                            Click="BtnTrainerBooking_Click"/>
+                    <Button x:Name="btnTrainerSchedule" 
+                            Content="⏰ Расписание тренеров" 
+                            Style="{StaticResource NavButtonStyle}"
+                            Click="BtnTrainerSchedule_Click"/>
+                </StackPanel>
+
+                <Border Grid.Row="2" 
+                        Background="{StaticResource BackgroundPrimary}" 
+                        BorderBrush="{StaticResource BorderColor}"
+                        BorderThickness="0,1,0,0"
+                        Padding="15,8">
+                    <TextBlock Text="Фитнес-клуб" 
+                               Foreground="{StaticResource TextSecondary}" 
+                               FontSize="11" 
+                               HorizontalAlignment="Center"/>
+                </Border>
+            </Grid>
+
+            <Frame x:Name="mainFrame" 
+                   Grid.Column="1" 
+                   NavigationUIVisibility="Hidden"
+                   Background="{StaticResource BackgroundSecondary}"
+                   Margin="15"/>
+        </Grid>
+    </Grid>
+</Window>

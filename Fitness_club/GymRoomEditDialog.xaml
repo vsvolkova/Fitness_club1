@@ -1,0 +1,134 @@
+﻿<Window x:Class="Fitness_club.GymRoomEditDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование зала" 
+        Height="330" 
+        Width="450"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize" 
+        WindowStyle="None"
+        Background="#F8F9FA">
+
+    <Window.Resources>
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#FF6B35"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Width" Value="90"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E55A2E"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#6C757D"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Width" Value="90"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#5A6268"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Border BorderBrush="#DEE2E6" BorderThickness="1" CornerRadius="8" Background="White"  MouseDown="Border_MouseDown">
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="#274064" CornerRadius="6,6,0,0" Margin="-20,0,-20,20" Padding="15,12" Height="45" VerticalAlignment="Bottom">
+                <TextBlock Text="Тренажерный зал" 
+                          Foreground="White" 
+                          FontSize="16" 
+                          FontWeight="Bold"
+                          HorizontalAlignment="Center" Margin="0,2,0,-2"/>
+            </Border>
+
+            <StackPanel Grid.Row="1" Margin="0,0,0,15">
+                <TextBlock Text="Название зала *" 
+                          Foreground="#333333" 
+                          FontWeight="SemiBold" 
+                          Margin="0,0,0,8"
+                          FontSize="13"/>
+                <TextBox x:Name="txtRoomName" 
+                        Height="36" 
+                        FontSize="14"
+                        Padding="10,0"
+                        BorderBrush="#CED4DA"
+                        BorderThickness="1"
+                        Background="#FFFFFF"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="2" Margin="0,0,0,20">
+                <TextBlock Text="Вместимость *" 
+                          Foreground="#333333" 
+                          FontWeight="SemiBold" 
+                          Margin="0,0,0,8"
+                          FontSize="13"/>
+                <TextBox x:Name="txtCapacity" 
+                        Height="36" 
+                        FontSize="14"
+                        Padding="10,0"
+                        BorderBrush="#CED4DA"
+                        BorderThickness="1"
+                        Background="#FFFFFF"
+                        PreviewTextInput="TxtCapacity_PreviewTextInput"/>
+            </StackPanel>
+
+            <TextBlock Grid.Row="3" 
+                      Text="* - обязательные поля для заполнения"
+                      Foreground="#6C757D"
+                      FontSize="11"
+                      FontStyle="Italic"
+                      Margin="0,0,0,20"/>
+
+            <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Сохранить" 
+                       Style="{StaticResource PrimaryButton}"
+                       Click="BtnSave_Click"/>
+                <Button Content="Отмена" 
+                       Style="{StaticResource SecondaryButton}"
+                       Click="BtnCancel_Click"
+                       Margin="10,0,0,0"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

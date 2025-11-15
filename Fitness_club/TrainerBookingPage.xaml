@@ -1,0 +1,442 @@
+﻿<Page x:Class="Fitness_club.TrainerBookingPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="600" d:DesignWidth="800"
+      Title="Запись к тренеру">
+
+    <Page.Resources>
+        <SolidColorBrush x:Key="PrimaryColor" Color="#FF274064"/>
+        <SolidColorBrush x:Key="PrimaryLight" Color="#FF3A5A8A"/>
+        <SolidColorBrush x:Key="AccentColor" Color="#FF6B35"/>
+        <SolidColorBrush x:Key="BackgroundPrimary" Color="#F8F9FA"/>
+        <SolidColorBrush x:Key="BackgroundSecondary" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#333333"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#666666"/>
+        <SolidColorBrush x:Key="BorderColor" Color="#E0E0E0"/>
+        <SolidColorBrush x:Key="SuccessColor" Color="#4CAF50"/>
+        <SolidColorBrush x:Key="WarningColor" Color="#FF9800"/>
+        <SolidColorBrush x:Key="ErrorColor" Color="#F44336"/>
+
+        <Style x:Key="ActionButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryColor}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="15,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource PrimaryLight}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource BackgroundSecondary}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+
+        <Style x:Key="SearchTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource BackgroundSecondary}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="FilterComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="Background" Value="{StaticResource BackgroundSecondary}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid Background="{StaticResource BackgroundPrimary}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" 
+                Background="{StaticResource BackgroundSecondary}" 
+                BorderBrush="{StaticResource BorderColor}"
+                BorderThickness="0,0,0,1"
+                Padding="20,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" 
+                           Text="Запись клиента к тренеру" 
+                           Foreground="{StaticResource TextPrimary}" 
+                           FontSize="20" 
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"/>
+
+                <Button Grid.Column="1" 
+                        Content="Обновить" 
+                        Style="{StaticResource ActionButtonStyle}"
+                        Click="RefreshButton_Click"
+                        Background="{StaticResource PrimaryColor}"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource CardStyle}"
+                    Margin="0,0,0,15">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                        <TextBlock Text="Клиент *" 
+                                   Foreground="{StaticResource TextPrimary}"
+                                   FontWeight="SemiBold"/>
+                        <ComboBox x:Name="ClientComboBox" 
+                                   FontSize="14"
+                                   Padding="10"
+                                   Height="40"
+                                   DisplayMemberPath="FullName"
+                                   IsEditable="True"
+                                   IsTextSearchEnabled="False"
+                                   StaysOpenOnEdit="True"
+                                   TextBoxBase.TextChanged="ClientComboBox_TextChanged"
+                                   SelectionChanged="ClientComboBox_SelectionChanged"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Margin="10,0,10,0">
+                        <TextBlock Text="Тренировка *" 
+                                   Foreground="{StaticResource TextPrimary}"
+                                   FontWeight="SemiBold"/>
+                        <ComboBox x:Name="ScheduleComboBox" 
+                                  FontSize="14"
+                                  Padding="10"
+                                  Height="40"
+                                  DisplayMemberPath="ScheduleInfo"
+                                  SelectionChanged="ScheduleComboBox_SelectionChanged"
+                                  IsEnabled="False"/>
+                    </StackPanel>
+
+                    <Button x:Name="BookTrainingButton" Grid.Column="2"
+                            Content="Записать"
+                            Style="{StaticResource ActionButtonStyle}"
+                            Background="{StaticResource SuccessColor}"
+                            Click="BookTraining_Click"
+                            VerticalAlignment="Bottom"
+                            Height="40"
+                            Width="120"
+                            IsEnabled="False"/>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="0"
+                    Style="{StaticResource CardStyle}"
+                    Margin="0,0,0,15">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                            <TextBlock Text="Поиск клиента" 
+                                       Foreground="{StaticResource TextPrimary}"
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,5"/>
+                            <TextBox x:Name="ClientSearchTextBox"
+                                     Style="{StaticResource SearchTextBoxStyle}"
+                                     Padding="35,8,10,8"
+                                     TextChanged="ClientSearchTextBox_TextChanged">
+                                <TextBox.Background>
+                                    <DrawingBrush>
+                                        <DrawingBrush.Drawing>
+                                            <GeometryDrawing>
+                                                <GeometryDrawing.Geometry>
+                                                    <GeometryGroup>
+                                                        <RectangleGeometry Rect="0,0,24,24"/>
+                                                    </GeometryGroup>
+                                                </GeometryDrawing.Geometry>
+                                                <GeometryDrawing.Brush>
+                                                    <VisualBrush>
+                                                        <VisualBrush.Visual>
+                                                            <Canvas Width="24" Height="24">
+                                                                <Path Data="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                                                                      Fill="#666666"/>
+                                                            </Canvas>
+                                                        </VisualBrush.Visual>
+                                                    </VisualBrush>
+                                                </GeometryDrawing.Brush>
+                                            </GeometryDrawing>
+                                        </DrawingBrush.Drawing>
+                                        <DrawingBrush.Stretch>
+                                            <Stretch>None</Stretch>
+                                        </DrawingBrush.Stretch>
+                                        <DrawingBrush.AlignmentX>Left</DrawingBrush.AlignmentX>
+                                        <DrawingBrush.AlignmentY>Center</DrawingBrush.AlignmentY>
+                                    </DrawingBrush>
+                                </TextBox.Background>
+                            </TextBox>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Margin="10,0,10,0">
+                            <TextBlock Text="Поиск тренировки (тренер, тип)" 
+                                       Foreground="{StaticResource TextPrimary}"
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,5"/>
+                            <TextBox x:Name="WorkoutSearchTextBox"
+                                     Style="{StaticResource SearchTextBoxStyle}"
+                                     Padding="35,8,10,8"
+                                     TextChanged="WorkoutSearchTextBox_TextChanged">
+                                <TextBox.Background>
+                                    <DrawingBrush>
+                                        <DrawingBrush.Drawing>
+                                            <GeometryDrawing>
+                                                <GeometryDrawing.Geometry>
+                                                    <GeometryGroup>
+                                                        <RectangleGeometry Rect="0,0,24,24"/>
+                                                    </GeometryGroup>
+                                                </GeometryDrawing.Geometry>
+                                                <GeometryDrawing.Brush>
+                                                    <VisualBrush>
+                                                        <VisualBrush.Visual>
+                                                            <Canvas Width="24" Height="24">
+                                                                <Path Data="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                                                                      Fill="#666666"/>
+                                                            </Canvas>
+                                                        </VisualBrush.Visual>
+                                                    </VisualBrush>
+                                                </GeometryDrawing.Brush>
+                                            </GeometryDrawing>
+                                        </DrawingBrush.Drawing>
+                                        <DrawingBrush.Stretch>
+                                            <Stretch>None</Stretch>
+                                        </DrawingBrush.Stretch>
+                                        <DrawingBrush.AlignmentX>Left</DrawingBrush.AlignmentX>
+                                        <DrawingBrush.AlignmentY>Center</DrawingBrush.AlignmentY>
+                                    </DrawingBrush>
+                                </TextBox.Background>
+                            </TextBox>
+                        </StackPanel>
+
+                        <Button Grid.Column="2"
+                                Content="Сбросить все"
+                                Style="{StaticResource ActionButtonStyle}"
+                                Background="{StaticResource TextSecondary}"
+                                Click="ResetFilters_Click"
+                                VerticalAlignment="Bottom"
+                                Height="40"
+                                Width="120"/>
+                    </Grid>
+
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,10,0" Width="150">
+                            <TextBlock Text="Дата с" 
+                                       Foreground="{StaticResource TextPrimary}"
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,5"/>
+                            <DatePicker x:Name="DateFromPicker"
+                                        SelectedDateChanged="DateFilter_Changed"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2" 
+                                    Orientation="Horizontal" 
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Bottom"
+                                    Margin="0,0,0,5">
+                            <TextBlock x:Name="SelectedClientInfo"
+                                       Text="Клиент не выбран"
+                                       Foreground="{StaticResource TextSecondary}"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,10,0"/>
+
+                            <Button x:Name="ClearClientButton"
+                                    Content="✕"
+                                    Background="Transparent"
+                                    Foreground="{StaticResource TextSecondary}"
+                                    BorderThickness="0"
+                                    Width="20"
+                                    Height="20"
+                                    FontSize="10"
+                                    Click="ClearClientButton_Click"
+                                    Cursor="Hand"
+                                    ToolTip="Очистить выбор клиента"
+                                    Visibility="Collapsed"/>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource CardStyle}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Margin="0,0,0,15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0"
+                                   Text="Доступные тренировки"
+                                   FontSize="16"
+                                   FontWeight="Bold"/>
+
+                        <TextBlock Grid.Column="1"
+                                   x:Name="ResultsCountText"
+                                   Text="Найдено: 0"
+                                   Foreground="{StaticResource TextSecondary}"
+                                   FontSize="12"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl x:Name="AvailableWorkoutsList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource CardStyle}" Margin="0,0,0,10">
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+
+                                            <Grid Grid.Row="0" Margin="0,0,0,10">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <TextBlock Grid.Column="0" 
+                                                           Text="{Binding WorkoutTypeName}" 
+                                                           Foreground="{StaticResource TextPrimary}"
+                                                           FontSize="16"
+                                                           FontWeight="Bold"/>
+
+                                                <TextBlock Grid.Column="1" 
+                                                           Text="{Binding ParticipantsInfo}" 
+                                                           Foreground="{StaticResource TextSecondary}"
+                                                           FontSize="12"/>
+                                            </Grid>
+
+                                            <Grid Grid.Row="1" Margin="0,0,0,10">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <StackPanel Grid.Column="0">
+                                                    <TextBlock Text="Тренер" FontWeight="SemiBold" FontSize="12"/>
+                                                    <TextBlock Text="{Binding TrainerName}" FontSize="13"/>
+                                                </StackPanel>
+
+                                                <StackPanel Grid.Column="1">
+                                                    <TextBlock Text="Дата" FontWeight="SemiBold" FontSize="12"/>
+                                                    <TextBlock Text="{Binding FormattedDate}" FontSize="13"/>
+                                                </StackPanel>
+
+                                                <StackPanel Grid.Column="2">
+                                                    <TextBlock Text="Время" FontWeight="SemiBold" FontSize="12"/>
+                                                    <TextBlock Text="{Binding TimeRange}" FontSize="13"/>
+                                                </StackPanel>
+
+                                                <StackPanel Grid.Column="3">
+                                                    <TextBlock Text="Зал" FontWeight="SemiBold" FontSize="12"/>
+                                                    <TextBlock Text="{Binding RoomName}" FontSize="13"/>
+                                                </StackPanel>
+                                            </Grid>
+
+                                            <Button Grid.Row="2"
+                                                    Content="Выбрать"
+                                                    Style="{StaticResource ActionButtonStyle}"
+                                                    Background="{StaticResource PrimaryColor}"
+                                                    Click="SelectWorkout_Click"
+                                                    Tag="{Binding ID_schedule}"
+                                                    HorizontalAlignment="Right"
+                                                    Width="100"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <TextBlock Grid.Row="1" 
+                               x:Name="NoWorkoutsText"
+                               Text="Нет доступных тренировок" 
+                               FontSize="14"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Visibility="Collapsed"/>
+
+                    <TextBlock Grid.Row="1" 
+                               x:Name="NoResultsText"
+                               Text="По вашему запросу ничего не найдено" 
+                               FontSize="14"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Visibility="Collapsed"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>

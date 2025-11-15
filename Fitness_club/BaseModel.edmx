@@ -1,0 +1,755 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище fitness_club1_dbModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Client_memberships">
+          <Key>
+            <PropertyRef Name="ID_membership" />
+          </Key>
+          <Property Name="ID_membership" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ID_client" Type="int" Nullable="false" />
+          <Property Name="ID_types" Type="int" Nullable="false" />
+          <Property Name="purchase_date" Type="date" Nullable="false" />
+          <Property Name="start_date" Type="date" Nullable="false" />
+          <Property Name="end_date" Type="date" />
+          <Property Name="remaining_visits" Type="int" />
+          <Property Name="is_active" Type="bit" Nullable="false" />
+          <Property Name="with_a_coach" Type="bit" Nullable="false" />
+          <Property Name="cost" Type="money" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Clients_club">
+          <Key>
+            <PropertyRef Name="ID_client" />
+          </Key>
+          <Property Name="ID_client" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="fist_name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="last_name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="patronymic" Type="varchar" MaxLength="50" />
+          <Property Name="birth_date" Type="date" Nullable="false" />
+          <Property Name="phone" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="email" Type="nvarchar" MaxLength="50" />
+          <Property Name="registration_date" Type="date" Nullable="false" />
+          <Property Name="is_active" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Gym_rooms">
+          <Key>
+            <PropertyRef Name="ID_gym_room" />
+          </Key>
+          <Property Name="ID_gym_room" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="capacity" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Membership_types">
+          <Key>
+            <PropertyRef Name="ID_type" />
+          </Key>
+          <Property Name="ID_type" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name_types" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="description" Type="nvarchar" MaxLength="100" />
+          <Property Name="price" Type="money" Nullable="false" />
+          <Property Name="duration_days" Type="int" />
+          <Property Name="visit_count" Type="int" />
+          <Property Name="is_active" Type="bit" Nullable="false" />
+          <Property Name="with_a_coach" Type="bit" Nullable="false" />
+          <Property Name="photo" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="Roles_club">
+          <Key>
+            <PropertyRef Name="ID_role" />
+          </Key>
+          <Property Name="ID_role" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name_role" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Schedule_club">
+          <Key>
+            <PropertyRef Name="ID_schedule" />
+          </Key>
+          <Property Name="ID_schedule" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ID_workout_type" Type="int" Nullable="false" />
+          <Property Name="ID_trener" Type="int" Nullable="false" />
+          <Property Name="ID_gym_rooms" Type="int" Nullable="false" />
+          <Property Name="start_date" Type="date" Nullable="false" />
+          <Property Name="ID_start_time" Type="int" Nullable="false" />
+          <Property Name="ID_end_time" Type="int" Nullable="false" />
+          <Property Name="max_participants" Type="int" />
+        </EntityType>
+        <EntityType Name="Time_club">
+          <Key>
+            <PropertyRef Name="ID_time" />
+          </Key>
+          <Property Name="ID_time" Type="int" Nullable="false" />
+          <Property Name="value" Type="nvarchar" MaxLength="6" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Users_club">
+          <Key>
+            <PropertyRef Name="ID_user" />
+          </Key>
+          <Property Name="ID_user" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="fist_name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="last_name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="patronymic" Type="varchar" MaxLength="50" />
+          <Property Name="birth_date" Type="date" Nullable="false" />
+          <Property Name="passport_details" Type="varchar" MaxLength="11" Nullable="false" />
+          <Property Name="phone" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="email" Type="varchar" MaxLength="50" />
+          <Property Name="hire_date" Type="date" Nullable="false" />
+          <Property Name="dismissal_date" Type="date" />
+          <Property Name="ID_role" Type="int" Nullable="false" />
+          <Property Name="is_active" Type="bit" Nullable="false" />
+          <Property Name="login" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="password" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="photo" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Visits_client">
+          <Key>
+            <PropertyRef Name="Id_visit" />
+          </Key>
+          <Property Name="Id_visit" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ID_clients" Type="int" Nullable="false" />
+          <Property Name="ID_schedule" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Workout_types">
+          <Key>
+            <PropertyRef Name="ID_workout_type" />
+          </Key>
+          <Property Name="ID_workout_type" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name_workout_type" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Client_memberships_Clients_club">
+          <End Role="Clients_club" Type="Self.Clients_club" Multiplicity="1" />
+          <End Role="Client_memberships" Type="Self.Client_memberships" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Clients_club">
+              <PropertyRef Name="ID_client" />
+            </Principal>
+            <Dependent Role="Client_memberships">
+              <PropertyRef Name="ID_client" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Client_memberships_Membership_types">
+          <End Role="Membership_types" Type="Self.Membership_types" Multiplicity="1" />
+          <End Role="Client_memberships" Type="Self.Client_memberships" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Membership_types">
+              <PropertyRef Name="ID_type" />
+            </Principal>
+            <Dependent Role="Client_memberships">
+              <PropertyRef Name="ID_types" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Schedule_club_Gym_rooms">
+          <End Role="Gym_rooms" Type="Self.Gym_rooms" Multiplicity="1" />
+          <End Role="Schedule_club" Type="Self.Schedule_club" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Gym_rooms">
+              <PropertyRef Name="ID_gym_room" />
+            </Principal>
+            <Dependent Role="Schedule_club">
+              <PropertyRef Name="ID_gym_rooms" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Schedule_club_Time_club">
+          <End Role="Time_club" Type="Self.Time_club" Multiplicity="1" />
+          <End Role="Schedule_club" Type="Self.Schedule_club" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Time_club">
+              <PropertyRef Name="ID_time" />
+            </Principal>
+            <Dependent Role="Schedule_club">
+              <PropertyRef Name="ID_end_time" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Schedule_club_Time_club1">
+          <End Role="Time_club" Type="Self.Time_club" Multiplicity="1" />
+          <End Role="Schedule_club" Type="Self.Schedule_club" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Time_club">
+              <PropertyRef Name="ID_time" />
+            </Principal>
+            <Dependent Role="Schedule_club">
+              <PropertyRef Name="ID_start_time" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Schedule_club_Users_club">
+          <End Role="Users_club" Type="Self.Users_club" Multiplicity="1" />
+          <End Role="Schedule_club" Type="Self.Schedule_club" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users_club">
+              <PropertyRef Name="ID_user" />
+            </Principal>
+            <Dependent Role="Schedule_club">
+              <PropertyRef Name="ID_trener" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Schedule_club_Workout_types">
+          <End Role="Workout_types" Type="Self.Workout_types" Multiplicity="1" />
+          <End Role="Schedule_club" Type="Self.Schedule_club" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Workout_types">
+              <PropertyRef Name="ID_workout_type" />
+            </Principal>
+            <Dependent Role="Schedule_club">
+              <PropertyRef Name="ID_workout_type" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Users_club_Roles_club">
+          <End Role="Roles_club" Type="Self.Roles_club" Multiplicity="1" />
+          <End Role="Users_club" Type="Self.Users_club" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Roles_club">
+              <PropertyRef Name="ID_role" />
+            </Principal>
+            <Dependent Role="Users_club">
+              <PropertyRef Name="ID_role" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Visits_client_Clients_club">
+          <End Role="Clients_club" Type="Self.Clients_club" Multiplicity="1" />
+          <End Role="Visits_client" Type="Self.Visits_client" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Clients_club">
+              <PropertyRef Name="ID_client" />
+            </Principal>
+            <Dependent Role="Visits_client">
+              <PropertyRef Name="ID_clients" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Visits_client_Schedule_club1">
+          <End Role="Schedule_club" Type="Self.Schedule_club" Multiplicity="1" />
+          <End Role="Visits_client" Type="Self.Visits_client" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Schedule_club">
+              <PropertyRef Name="ID_schedule" />
+            </Principal>
+            <Dependent Role="Visits_client">
+              <PropertyRef Name="ID_schedule" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище fitness_club1_dbModelContainer">
+          <EntitySet Name="Client_memberships" EntityType="Self.Client_memberships" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Clients_club" EntityType="Self.Clients_club" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Gym_rooms" EntityType="Self.Gym_rooms" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Membership_types" EntityType="Self.Membership_types" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Roles_club" EntityType="Self.Roles_club" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Schedule_club" EntityType="Self.Schedule_club" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Time_club" EntityType="Self.Time_club" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Users_club" EntityType="Self.Users_club" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Visits_client" EntityType="Self.Visits_client" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Workout_types" EntityType="Self.Workout_types" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Client_memberships_Clients_club" Association="Self.FK_Client_memberships_Clients_club">
+            <End Role="Clients_club" EntitySet="Clients_club" />
+            <End Role="Client_memberships" EntitySet="Client_memberships" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Client_memberships_Membership_types" Association="Self.FK_Client_memberships_Membership_types">
+            <End Role="Membership_types" EntitySet="Membership_types" />
+            <End Role="Client_memberships" EntitySet="Client_memberships" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Schedule_club_Gym_rooms" Association="Self.FK_Schedule_club_Gym_rooms">
+            <End Role="Gym_rooms" EntitySet="Gym_rooms" />
+            <End Role="Schedule_club" EntitySet="Schedule_club" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Schedule_club_Time_club" Association="Self.FK_Schedule_club_Time_club">
+            <End Role="Time_club" EntitySet="Time_club" />
+            <End Role="Schedule_club" EntitySet="Schedule_club" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Schedule_club_Time_club1" Association="Self.FK_Schedule_club_Time_club1">
+            <End Role="Time_club" EntitySet="Time_club" />
+            <End Role="Schedule_club" EntitySet="Schedule_club" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Schedule_club_Users_club" Association="Self.FK_Schedule_club_Users_club">
+            <End Role="Users_club" EntitySet="Users_club" />
+            <End Role="Schedule_club" EntitySet="Schedule_club" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Schedule_club_Workout_types" Association="Self.FK_Schedule_club_Workout_types">
+            <End Role="Workout_types" EntitySet="Workout_types" />
+            <End Role="Schedule_club" EntitySet="Schedule_club" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Users_club_Roles_club" Association="Self.FK_Users_club_Roles_club">
+            <End Role="Roles_club" EntitySet="Roles_club" />
+            <End Role="Users_club" EntitySet="Users_club" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Visits_client_Clients_club" Association="Self.FK_Visits_client_Clients_club">
+            <End Role="Clients_club" EntitySet="Clients_club" />
+            <End Role="Visits_client" EntitySet="Visits_client" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Visits_client_Schedule_club1" Association="Self.FK_Visits_client_Schedule_club1">
+            <End Role="Schedule_club" EntitySet="Schedule_club" />
+            <End Role="Visits_client" EntitySet="Visits_client" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="fitness_club1_dbModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Client_memberships">
+          <Key>
+            <PropertyRef Name="ID_membership" />
+          </Key>
+          <Property Name="ID_membership" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ID_client" Type="Int32" Nullable="false" />
+          <Property Name="ID_types" Type="Int32" Nullable="false" />
+          <Property Name="purchase_date" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="start_date" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="end_date" Type="DateTime" Precision="0" />
+          <Property Name="remaining_visits" Type="Int32" />
+          <Property Name="is_active" Type="Boolean" Nullable="false" />
+          <Property Name="with_a_coach" Type="Boolean" Nullable="false" />
+          <Property Name="cost" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+          <NavigationProperty Name="Clients_club" Relationship="Self.FK_Client_memberships_Clients_club" FromRole="Client_memberships" ToRole="Clients_club" />
+          <NavigationProperty Name="Membership_types" Relationship="Self.FK_Client_memberships_Membership_types" FromRole="Client_memberships" ToRole="Membership_types" />
+        </EntityType>
+        <EntityType Name="Clients_club">
+          <Key>
+            <PropertyRef Name="ID_client" />
+          </Key>
+          <Property Name="ID_client" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="fist_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="last_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="patronymic" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="birth_date" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="phone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="registration_date" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="is_active" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Client_memberships" Relationship="Self.FK_Client_memberships_Clients_club" FromRole="Clients_club" ToRole="Client_memberships" />
+          <NavigationProperty Name="Visits_client" Relationship="Self.FK_Visits_client_Clients_club" FromRole="Clients_club" ToRole="Visits_client" />
+        </EntityType>
+        <EntityType Name="Gym_rooms">
+          <Key>
+            <PropertyRef Name="ID_gym_room" />
+          </Key>
+          <Property Name="ID_gym_room" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="capacity" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Schedule_club" Relationship="Self.FK_Schedule_club_Gym_rooms" FromRole="Gym_rooms" ToRole="Schedule_club" />
+        </EntityType>
+        <EntityType Name="Membership_types">
+          <Key>
+            <PropertyRef Name="ID_type" />
+          </Key>
+          <Property Name="ID_type" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name_types" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="description" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="price" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+          <Property Name="duration_days" Type="Int32" />
+          <Property Name="visit_count" Type="Int32" />
+          <Property Name="is_active" Type="Boolean" Nullable="false" />
+          <Property Name="with_a_coach" Type="Boolean" Nullable="false" />
+          <Property Name="photo" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Client_memberships" Relationship="Self.FK_Client_memberships_Membership_types" FromRole="Membership_types" ToRole="Client_memberships" />
+        </EntityType>
+        <EntityType Name="Roles_club">
+          <Key>
+            <PropertyRef Name="ID_role" />
+          </Key>
+          <Property Name="ID_role" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name_role" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Users_club" Relationship="Self.FK_Users_club_Roles_club" FromRole="Roles_club" ToRole="Users_club" />
+        </EntityType>
+        <EntityType Name="Schedule_club">
+          <Key>
+            <PropertyRef Name="ID_schedule" />
+          </Key>
+          <Property Name="ID_schedule" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ID_workout_type" Type="Int32" Nullable="false" />
+          <Property Name="ID_trener" Type="Int32" Nullable="false" />
+          <Property Name="ID_gym_rooms" Type="Int32" Nullable="false" />
+          <Property Name="start_date" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="ID_start_time" Type="Int32" Nullable="false" />
+          <Property Name="ID_end_time" Type="Int32" Nullable="false" />
+          <Property Name="max_participants" Type="Int32" />
+          <NavigationProperty Name="Gym_rooms" Relationship="Self.FK_Schedule_club_Gym_rooms" FromRole="Schedule_club" ToRole="Gym_rooms" />
+          <NavigationProperty Name="Time_club" Relationship="Self.FK_Schedule_club_Time_club" FromRole="Schedule_club" ToRole="Time_club" />
+          <NavigationProperty Name="Time_club1" Relationship="Self.FK_Schedule_club_Time_club1" FromRole="Schedule_club" ToRole="Time_club" />
+          <NavigationProperty Name="Users_club" Relationship="Self.FK_Schedule_club_Users_club" FromRole="Schedule_club" ToRole="Users_club" />
+          <NavigationProperty Name="Workout_types" Relationship="Self.FK_Schedule_club_Workout_types" FromRole="Schedule_club" ToRole="Workout_types" />
+          <NavigationProperty Name="Visits_client" Relationship="Self.FK_Visits_client_Schedule_club1" FromRole="Schedule_club" ToRole="Visits_client" />
+        </EntityType>
+        <EntityType Name="Time_club">
+          <Key>
+            <PropertyRef Name="ID_time" />
+          </Key>
+          <Property Name="ID_time" Type="Int32" Nullable="false" />
+          <Property Name="value" Type="String" MaxLength="6" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Schedule_club" Relationship="Self.FK_Schedule_club_Time_club" FromRole="Time_club" ToRole="Schedule_club" />
+          <NavigationProperty Name="Schedule_club1" Relationship="Self.FK_Schedule_club_Time_club1" FromRole="Time_club" ToRole="Schedule_club" />
+        </EntityType>
+        <EntityType Name="Users_club">
+          <Key>
+            <PropertyRef Name="ID_user" />
+          </Key>
+          <Property Name="ID_user" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="fist_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="last_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="patronymic" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="birth_date" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="passport_details" Type="String" MaxLength="11" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="phone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="email" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="hire_date" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="dismissal_date" Type="DateTime" Precision="0" />
+          <Property Name="ID_role" Type="Int32" Nullable="false" />
+          <Property Name="is_active" Type="Boolean" Nullable="false" />
+          <Property Name="login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="password" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="photo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Roles_club" Relationship="Self.FK_Users_club_Roles_club" FromRole="Users_club" ToRole="Roles_club" />
+          <NavigationProperty Name="Schedule_club" Relationship="Self.FK_Schedule_club_Users_club" FromRole="Users_club" ToRole="Schedule_club" />
+        </EntityType>
+        <EntityType Name="Visits_client">
+          <Key>
+            <PropertyRef Name="Id_visit" />
+          </Key>
+          <Property Name="Id_visit" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ID_clients" Type="Int32" Nullable="false" />
+          <Property Name="ID_schedule" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Clients_club" Relationship="Self.FK_Visits_client_Clients_club" FromRole="Visits_client" ToRole="Clients_club" />
+          <NavigationProperty Name="Schedule_club" Relationship="Self.FK_Visits_client_Schedule_club1" FromRole="Visits_client" ToRole="Schedule_club" />
+        </EntityType>
+        <EntityType Name="Workout_types">
+          <Key>
+            <PropertyRef Name="ID_workout_type" />
+          </Key>
+          <Property Name="ID_workout_type" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name_workout_type" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Schedule_club" Relationship="Self.FK_Schedule_club_Workout_types" FromRole="Workout_types" ToRole="Schedule_club" />
+        </EntityType>
+        <Association Name="FK_Client_memberships_Clients_club">
+          <End Role="Clients_club" Type="Self.Clients_club" Multiplicity="1" />
+          <End Role="Client_memberships" Type="Self.Client_memberships" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Clients_club">
+              <PropertyRef Name="ID_client" />
+            </Principal>
+            <Dependent Role="Client_memberships">
+              <PropertyRef Name="ID_client" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Client_memberships_Membership_types">
+          <End Role="Membership_types" Type="Self.Membership_types" Multiplicity="1" />
+          <End Role="Client_memberships" Type="Self.Client_memberships" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Membership_types">
+              <PropertyRef Name="ID_type" />
+            </Principal>
+            <Dependent Role="Client_memberships">
+              <PropertyRef Name="ID_types" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Visits_client_Clients_club">
+          <End Role="Clients_club" Type="Self.Clients_club" Multiplicity="1" />
+          <End Role="Visits_client" Type="Self.Visits_client" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Clients_club">
+              <PropertyRef Name="ID_client" />
+            </Principal>
+            <Dependent Role="Visits_client">
+              <PropertyRef Name="ID_clients" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Schedule_club_Gym_rooms">
+          <End Role="Gym_rooms" Type="Self.Gym_rooms" Multiplicity="1" />
+          <End Role="Schedule_club" Type="Self.Schedule_club" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Gym_rooms">
+              <PropertyRef Name="ID_gym_room" />
+            </Principal>
+            <Dependent Role="Schedule_club">
+              <PropertyRef Name="ID_gym_rooms" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Users_club_Roles_club">
+          <End Role="Roles_club" Type="Self.Roles_club" Multiplicity="1" />
+          <End Role="Users_club" Type="Self.Users_club" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Roles_club">
+              <PropertyRef Name="ID_role" />
+            </Principal>
+            <Dependent Role="Users_club">
+              <PropertyRef Name="ID_role" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Schedule_club_Time_club">
+          <End Role="Time_club" Type="Self.Time_club" Multiplicity="1" />
+          <End Role="Schedule_club" Type="Self.Schedule_club" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Time_club">
+              <PropertyRef Name="ID_time" />
+            </Principal>
+            <Dependent Role="Schedule_club">
+              <PropertyRef Name="ID_end_time" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Schedule_club_Time_club1">
+          <End Role="Time_club" Type="Self.Time_club" Multiplicity="1" />
+          <End Role="Schedule_club" Type="Self.Schedule_club" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Time_club">
+              <PropertyRef Name="ID_time" />
+            </Principal>
+            <Dependent Role="Schedule_club">
+              <PropertyRef Name="ID_start_time" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Schedule_club_Users_club">
+          <End Role="Users_club" Type="Self.Users_club" Multiplicity="1" />
+          <End Role="Schedule_club" Type="Self.Schedule_club" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users_club">
+              <PropertyRef Name="ID_user" />
+            </Principal>
+            <Dependent Role="Schedule_club">
+              <PropertyRef Name="ID_trener" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Schedule_club_Workout_types">
+          <End Role="Workout_types" Type="Self.Workout_types" Multiplicity="1" />
+          <End Role="Schedule_club" Type="Self.Schedule_club" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Workout_types">
+              <PropertyRef Name="ID_workout_type" />
+            </Principal>
+            <Dependent Role="Schedule_club">
+              <PropertyRef Name="ID_workout_type" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Visits_client_Schedule_club1">
+          <End Role="Schedule_club" Type="Self.Schedule_club" Multiplicity="1" />
+          <End Role="Visits_client" Type="Self.Visits_client" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Schedule_club">
+              <PropertyRef Name="ID_schedule" />
+            </Principal>
+            <Dependent Role="Visits_client">
+              <PropertyRef Name="ID_schedule" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="fitness_club1_dbEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Client_memberships" EntityType="Self.Client_memberships" />
+          <EntitySet Name="Clients_club" EntityType="Self.Clients_club" />
+          <EntitySet Name="Gym_rooms" EntityType="Self.Gym_rooms" />
+          <EntitySet Name="Membership_types" EntityType="Self.Membership_types" />
+          <EntitySet Name="Roles_club" EntityType="Self.Roles_club" />
+          <EntitySet Name="Schedule_club" EntityType="Self.Schedule_club" />
+          <EntitySet Name="Time_club" EntityType="Self.Time_club" />
+          <EntitySet Name="Users_club" EntityType="Self.Users_club" />
+          <EntitySet Name="Visits_client" EntityType="Self.Visits_client" />
+          <EntitySet Name="Workout_types" EntityType="Self.Workout_types" />
+          <AssociationSet Name="FK_Client_memberships_Clients_club" Association="Self.FK_Client_memberships_Clients_club">
+            <End Role="Clients_club" EntitySet="Clients_club" />
+            <End Role="Client_memberships" EntitySet="Client_memberships" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Client_memberships_Membership_types" Association="Self.FK_Client_memberships_Membership_types">
+            <End Role="Membership_types" EntitySet="Membership_types" />
+            <End Role="Client_memberships" EntitySet="Client_memberships" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Visits_client_Clients_club" Association="Self.FK_Visits_client_Clients_club">
+            <End Role="Clients_club" EntitySet="Clients_club" />
+            <End Role="Visits_client" EntitySet="Visits_client" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Schedule_club_Gym_rooms" Association="Self.FK_Schedule_club_Gym_rooms">
+            <End Role="Gym_rooms" EntitySet="Gym_rooms" />
+            <End Role="Schedule_club" EntitySet="Schedule_club" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Users_club_Roles_club" Association="Self.FK_Users_club_Roles_club">
+            <End Role="Roles_club" EntitySet="Roles_club" />
+            <End Role="Users_club" EntitySet="Users_club" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Schedule_club_Time_club" Association="Self.FK_Schedule_club_Time_club">
+            <End Role="Time_club" EntitySet="Time_club" />
+            <End Role="Schedule_club" EntitySet="Schedule_club" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Schedule_club_Time_club1" Association="Self.FK_Schedule_club_Time_club1">
+            <End Role="Time_club" EntitySet="Time_club" />
+            <End Role="Schedule_club" EntitySet="Schedule_club" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Schedule_club_Users_club" Association="Self.FK_Schedule_club_Users_club">
+            <End Role="Users_club" EntitySet="Users_club" />
+            <End Role="Schedule_club" EntitySet="Schedule_club" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Schedule_club_Workout_types" Association="Self.FK_Schedule_club_Workout_types">
+            <End Role="Workout_types" EntitySet="Workout_types" />
+            <End Role="Schedule_club" EntitySet="Schedule_club" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Visits_client_Schedule_club1" Association="Self.FK_Visits_client_Schedule_club1">
+            <End Role="Schedule_club" EntitySet="Schedule_club" />
+            <End Role="Visits_client" EntitySet="Visits_client" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище fitness_club1_dbModelContainer" CdmEntityContainer="fitness_club1_dbEntities">
+          <EntitySetMapping Name="Client_memberships">
+            <EntityTypeMapping TypeName="fitness_club1_dbModel.Client_memberships">
+              <MappingFragment StoreEntitySet="Client_memberships">
+                <ScalarProperty Name="ID_membership" ColumnName="ID_membership" />
+                <ScalarProperty Name="ID_client" ColumnName="ID_client" />
+                <ScalarProperty Name="ID_types" ColumnName="ID_types" />
+                <ScalarProperty Name="purchase_date" ColumnName="purchase_date" />
+                <ScalarProperty Name="start_date" ColumnName="start_date" />
+                <ScalarProperty Name="end_date" ColumnName="end_date" />
+                <ScalarProperty Name="remaining_visits" ColumnName="remaining_visits" />
+                <ScalarProperty Name="is_active" ColumnName="is_active" />
+                <ScalarProperty Name="with_a_coach" ColumnName="with_a_coach" />
+                <ScalarProperty Name="cost" ColumnName="cost" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Clients_club">
+            <EntityTypeMapping TypeName="fitness_club1_dbModel.Clients_club">
+              <MappingFragment StoreEntitySet="Clients_club">
+                <ScalarProperty Name="ID_client" ColumnName="ID_client" />
+                <ScalarProperty Name="fist_name" ColumnName="fist_name" />
+                <ScalarProperty Name="last_name" ColumnName="last_name" />
+                <ScalarProperty Name="patronymic" ColumnName="patronymic" />
+                <ScalarProperty Name="birth_date" ColumnName="birth_date" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="registration_date" ColumnName="registration_date" />
+                <ScalarProperty Name="is_active" ColumnName="is_active" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Gym_rooms">
+            <EntityTypeMapping TypeName="fitness_club1_dbModel.Gym_rooms">
+              <MappingFragment StoreEntitySet="Gym_rooms">
+                <ScalarProperty Name="ID_gym_room" ColumnName="ID_gym_room" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="capacity" ColumnName="capacity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Membership_types">
+            <EntityTypeMapping TypeName="fitness_club1_dbModel.Membership_types">
+              <MappingFragment StoreEntitySet="Membership_types">
+                <ScalarProperty Name="ID_type" ColumnName="ID_type" />
+                <ScalarProperty Name="name_types" ColumnName="name_types" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="price" ColumnName="price" />
+                <ScalarProperty Name="duration_days" ColumnName="duration_days" />
+                <ScalarProperty Name="visit_count" ColumnName="visit_count" />
+                <ScalarProperty Name="is_active" ColumnName="is_active" />
+                <ScalarProperty Name="with_a_coach" ColumnName="with_a_coach" />
+                <ScalarProperty Name="photo" ColumnName="photo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Roles_club">
+            <EntityTypeMapping TypeName="fitness_club1_dbModel.Roles_club">
+              <MappingFragment StoreEntitySet="Roles_club">
+                <ScalarProperty Name="ID_role" ColumnName="ID_role" />
+                <ScalarProperty Name="name_role" ColumnName="name_role" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Schedule_club">
+            <EntityTypeMapping TypeName="fitness_club1_dbModel.Schedule_club">
+              <MappingFragment StoreEntitySet="Schedule_club">
+                <ScalarProperty Name="ID_schedule" ColumnName="ID_schedule" />
+                <ScalarProperty Name="ID_workout_type" ColumnName="ID_workout_type" />
+                <ScalarProperty Name="ID_trener" ColumnName="ID_trener" />
+                <ScalarProperty Name="ID_gym_rooms" ColumnName="ID_gym_rooms" />
+                <ScalarProperty Name="start_date" ColumnName="start_date" />
+                <ScalarProperty Name="ID_start_time" ColumnName="ID_start_time" />
+                <ScalarProperty Name="ID_end_time" ColumnName="ID_end_time" />
+                <ScalarProperty Name="max_participants" ColumnName="max_participants" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Time_club">
+            <EntityTypeMapping TypeName="fitness_club1_dbModel.Time_club">
+              <MappingFragment StoreEntitySet="Time_club">
+                <ScalarProperty Name="ID_time" ColumnName="ID_time" />
+                <ScalarProperty Name="value" ColumnName="value" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Users_club">
+            <EntityTypeMapping TypeName="fitness_club1_dbModel.Users_club">
+              <MappingFragment StoreEntitySet="Users_club">
+                <ScalarProperty Name="ID_user" ColumnName="ID_user" />
+                <ScalarProperty Name="fist_name" ColumnName="fist_name" />
+                <ScalarProperty Name="last_name" ColumnName="last_name" />
+                <ScalarProperty Name="patronymic" ColumnName="patronymic" />
+                <ScalarProperty Name="birth_date" ColumnName="birth_date" />
+                <ScalarProperty Name="passport_details" ColumnName="passport_details" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="hire_date" ColumnName="hire_date" />
+                <ScalarProperty Name="dismissal_date" ColumnName="dismissal_date" />
+                <ScalarProperty Name="ID_role" ColumnName="ID_role" />
+                <ScalarProperty Name="is_active" ColumnName="is_active" />
+                <ScalarProperty Name="login" ColumnName="login" />
+                <ScalarProperty Name="password" ColumnName="password" />
+                <ScalarProperty Name="photo" ColumnName="photo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Visits_client">
+            <EntityTypeMapping TypeName="fitness_club1_dbModel.Visits_client">
+              <MappingFragment StoreEntitySet="Visits_client">
+                <ScalarProperty Name="Id_visit" ColumnName="Id_visit" />
+                <ScalarProperty Name="ID_clients" ColumnName="ID_clients" />
+                <ScalarProperty Name="ID_schedule" ColumnName="ID_schedule" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Workout_types">
+            <EntityTypeMapping TypeName="fitness_club1_dbModel.Workout_types">
+              <MappingFragment StoreEntitySet="Workout_types">
+                <ScalarProperty Name="ID_workout_type" ColumnName="ID_workout_type" />
+                <ScalarProperty Name="name_workout_type" ColumnName="name_workout_type" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,164 @@
+﻿<Window x:Class="Fitness_club.AuthorizationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Fitness_club"
+        mc:Ignorable="d"
+         Title="Авторизация сотрудников" 
+        Height="620" 
+        Width="400"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="PrimaryColor" Color="#FF274064"/>
+        <SolidColorBrush x:Key="PrimaryDark" Color="#FF1C2F4B"/>
+        <SolidColorBrush x:Key="PrimaryLight" Color="#FF3A5A8A"/>
+        <SolidColorBrush x:Key="AccentColor" Color="#FF6B35"/>
+        <SolidColorBrush x:Key="AccentDark" Color="#E55A2B"/>
+        <SolidColorBrush x:Key="BackgroundPrimary" Color="#F8F9FA"/>
+        <SolidColorBrush x:Key="BackgroundSecondary" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#333333"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#666666"/>
+        <SolidColorBrush x:Key="BorderColor" Color="#E0E0E0"/>
+        <SolidColorBrush x:Key="ErrorColor" Color="#D32F2F"/>
+
+        <Style x:Key="LoginButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryColor}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource PrimaryDark}"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="{StaticResource PrimaryDark}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="TextBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource BackgroundSecondary}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="10,0"/>
+        </Style>
+
+        <Style x:Key="PasswordBoxStyle" TargetType="PasswordBox">
+            <Setter Property="Background" Value="{StaticResource BackgroundSecondary}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="10,0"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Border Background="{StaticResource BackgroundSecondary}"
+                Margin="20"
+                CornerRadius="10"
+                BorderThickness="1"
+                BorderBrush="{StaticResource BorderColor}">
+
+            <StackPanel Margin="30" VerticalAlignment="Center">
+
+                <StackPanel HorizontalAlignment="Center" Margin="0,0,0,30">
+                    <Image Source="/images/logo.png" 
+                           Height="80" 
+                           Width="80"
+                           Stretch="Uniform"/>
+                    <TextBlock Text="FITNESS CLUB" 
+                               FontSize="18" 
+                               FontWeight="Bold"
+                               Foreground="{StaticResource PrimaryColor}"
+                               HorizontalAlignment="Center"
+                               Margin="0,10,0,0"/>
+                    <TextBlock Text="Система для сотрудников"
+                               FontSize="12"
+                               Foreground="{StaticResource TextSecondary}"
+                               HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <TextBlock Text="Авторизация"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource TextPrimary}"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,30"/>
+
+                <StackPanel Margin="0,0,0,15">
+                    <TextBlock Text="Логин"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource TextSecondary}"
+                               Margin="0,0,0,5"/>
+                    <TextBox x:Name="LoginTextBox"
+                             Style="{StaticResource TextBoxStyle}"
+                             TextChanged="LoginTextBox_TextChanged"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,0,25">
+                    <TextBlock Text="Пароль"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource TextSecondary}"
+                               Margin="0,0,0,5"/>
+                    <PasswordBox x:Name="PasswordBox"
+                                 Style="{StaticResource PasswordBoxStyle}"
+                                 PasswordChanged="PasswordBox_PasswordChanged"/>
+                </StackPanel>
+
+                <TextBlock x:Name="ErrorTextBlock"
+                           Text=""
+                           Foreground="{StaticResource ErrorColor}"
+                           FontSize="12"
+                           TextWrapping="Wrap"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,20"
+                           Visibility="Collapsed"/>
+
+                <Button x:Name="LoginButton"
+                        Content="Войти в систему"
+                        Style="{StaticResource LoginButtonStyle}"
+                        Click="LoginButton_Click"/>
+                <TextBlock x:Name="LoadingTextBlock"
+                           Text=""
+                           Foreground="{StaticResource PrimaryColor}"
+                           FontSize="12"
+                           HorizontalAlignment="Center"
+                           Margin="0,10,0,0"
+                           Visibility="Collapsed"/>
+
+                <TextBlock Text="Забыли пароль?"
+                           Foreground="{StaticResource PrimaryColor}"
+                           FontSize="12"
+                           HorizontalAlignment="Center"
+                           Margin="0,15,0,0"
+                           Cursor="Hand"
+                           MouseDown="ForgotPasswordTextBlock_MouseDown">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="TextDecorations" Value="Underline"/>
+                                    <Setter Property="Foreground" Value="{StaticResource PrimaryDark}"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

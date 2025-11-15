@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="0ca4a27b60c64b7ab0a1d61abc430f07" Name="Diagram1">
+        <EntityTypeShape EntityType="fitness_club1_dbModel.Client_memberships" Width="1.5" PointX="5.25" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="fitness_club1_dbModel.Clients_club" Width="1.5" PointX="3" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="fitness_club1_dbModel.Gym_rooms" Width="1.5" PointX="0.75" PointY="5.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="fitness_club1_dbModel.Membership_types" Width="1.5" PointX="3" PointY="16.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="fitness_club1_dbModel.Roles_club" Width="1.5" PointX="1.5" PointY="13.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="fitness_club1_dbModel.Schedule_club" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="fitness_club1_dbModel.Time_club" Width="1.5" PointX="0.75" PointY="2" IsExpanded="true" />
+        <EntityTypeShape EntityType="fitness_club1_dbModel.Users_club" Width="1.5" PointX="0.75" PointY="8" IsExpanded="true" />
+        <EntityTypeShape EntityType="fitness_club1_dbModel.Visits_client" Width="1.5" PointX="5.25" PointY="1.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="fitness_club1_dbModel.Workout_types" Width="1.5" PointX="0.75" PointY="16" IsExpanded="true" />
+        <AssociationConnector Association="fitness_club1_dbModel.FK_Client_memberships_Clients_club" ManuallyRouted="false" />
+        <AssociationConnector Association="fitness_club1_dbModel.FK_Client_memberships_Membership_types" ManuallyRouted="false" />
+        <AssociationConnector Association="fitness_club1_dbModel.FK_Visits_client_Clients_club" ManuallyRouted="false" />
+        <AssociationConnector Association="fitness_club1_dbModel.FK_Schedule_club_Gym_rooms" ManuallyRouted="false" />
+        <AssociationConnector Association="fitness_club1_dbModel.FK_Users_club_Roles_club" ManuallyRouted="false" />
+        <AssociationConnector Association="fitness_club1_dbModel.FK_Schedule_club_Time_club" ManuallyRouted="false" />
+        <AssociationConnector Association="fitness_club1_dbModel.FK_Schedule_club_Time_club1" ManuallyRouted="false" />
+        <AssociationConnector Association="fitness_club1_dbModel.FK_Schedule_club_Users_club" ManuallyRouted="false" />
+        <AssociationConnector Association="fitness_club1_dbModel.FK_Schedule_club_Workout_types" ManuallyRouted="false" />
+        <AssociationConnector Association="fitness_club1_dbModel.FK_Visits_client_Schedule_club1" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,346 @@
+﻿<Page x:Class="Fitness_club.ClientsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="600" d:DesignWidth="1200"
+      Title="Клиенты">
+
+    <Page.Resources>
+        <SolidColorBrush x:Key="PrimaryColor" Color="#FF274064"/>
+        <SolidColorBrush x:Key="PrimaryLight" Color="#FF3A5A8A"/>
+        <SolidColorBrush x:Key="AccentColor" Color="#FF6B35"/>
+        <SolidColorBrush x:Key="BackgroundPrimary" Color="#F8F9FA"/>
+        <SolidColorBrush x:Key="BackgroundSecondary" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#333333"/>
+        <SolidColorBrush x:Key="BorderColor" Color="#E0E0E0"/>
+
+        <Style x:Key="ActionButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryColor}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Width" Value="30"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="2"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource PrimaryLight}"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#FF1C2F4B"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="DeleteButtonStyle" TargetType="Button" BasedOn="{StaticResource ActionButtonStyle}">
+            <Setter Property="Background" Value="#D32F2F"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#B71C1C"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="MembershipButtonStyle" TargetType="Button" BasedOn="{StaticResource ActionButtonStyle}">
+            <Setter Property="Background" Value="#FF9800"/>
+            <Setter Property="Content" Value="🎫"/>
+            <Setter Property="ToolTip" Value="Просмотреть абонементы"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#F57C00"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Page.Resources>
+
+    <Grid Background="{StaticResource BackgroundPrimary}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" 
+                Background="{StaticResource BackgroundSecondary}" 
+                BorderBrush="{StaticResource BorderColor}"
+                BorderThickness="0,0,0,1"
+                Padding="20,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" 
+                           Text="Управление клиентами" 
+                           Foreground="{StaticResource TextPrimary}" 
+                           FontSize="20" 
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1"
+                Background="{StaticResource BackgroundSecondary}"
+                BorderBrush="{StaticResource BorderColor}"
+                BorderThickness="0,0,0,1"
+                Padding="20,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="300"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0"
+                           Text="Поиск:"
+                           VerticalAlignment="Center"
+                           Margin="0,0,10,0"
+                           FontWeight="SemiBold"/>
+
+                <TextBox Grid.Column="1"
+                         x:Name="SearchTextBox"
+                         Height="40"
+                         Padding="10"
+                         FontSize="14"
+                         TextChanged="SearchTextBox_TextChanged"
+                         ToolTip="Поиск по ФИО, телефону или email"/>
+
+                <TextBlock Grid.Column="2"
+                           Text="Статус:"
+                           VerticalAlignment="Center"
+                           Margin="20,0,10,0"
+                           FontWeight="SemiBold"/>
+
+                <ComboBox Grid.Column="3"
+                          x:Name="StatusFilterComboBox"
+                          Height="35"
+                          Padding="5"
+                          FontSize="14"
+                          SelectionChanged="StatusFilterComboBox_SelectionChanged">
+                    <ComboBoxItem Content="Все статусы"/>
+                    <ComboBoxItem Content="Активные"/>
+                    <ComboBoxItem Content="Неактивные"/>
+                </ComboBox>
+
+                <Button Grid.Column="4"
+                        Content="Очистить"
+                        Click="ClearSearchButton_Click"
+                        Background="{StaticResource PrimaryColor}"
+                        Foreground="White"
+                        Height="35"
+                        Padding="15,0"
+                        Margin="20,0,0,0"
+                        Cursor="Hand"/>
+                <Button Grid.Column="5" 
+                        Content="Добавить клиента" 
+                        Click="AddClient_Click"
+                        Background="{StaticResource AccentColor}"
+                        Width="200"
+                       Padding="15,0"
+                       Height="35" Margin="230,2,10,2">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource ActionButtonStyle}">
+                            <Setter Property="Background" Value="{StaticResource AccentColor}"/>
+                            <Setter Property="Width" Value="Auto"/>
+                            <Setter Property="Height" Value="35"/>
+                            <Setter Property="Padding" Value="15,0"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#E55A2B"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" 
+                Background="{StaticResource BackgroundSecondary}" 
+                Margin="20"
+                CornerRadius="8"
+                BorderBrush="{StaticResource BorderColor}"
+                BorderThickness="1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" 
+                        Background="{StaticResource PrimaryColor}" 
+                        CornerRadius="7,7,0,0"
+                        Padding="15,12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="40"/>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="120"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="1" Text="Фамилия" Foreground="White" FontWeight="SemiBold"/>
+                        <TextBlock Grid.Column="2" Text="Имя" Foreground="White" FontWeight="SemiBold"/>
+                        <TextBlock Grid.Column="3" Text="Отчество" Foreground="White" FontWeight="SemiBold"/>
+                        <TextBlock Grid.Column="4" Text="Дата рождения" Foreground="White" FontWeight="SemiBold"/>
+                        <TextBlock Grid.Column="5" Text="Телефон" Foreground="White" FontWeight="SemiBold"/>
+                        <TextBlock Grid.Column="6" Text="Email" Foreground="White" FontWeight="SemiBold"/>
+                        <TextBlock Grid.Column="6" Text="Дата регистрации" Foreground="White" FontWeight="SemiBold" Grid.ColumnSpan="2" Margin="104,0,41,0"/>
+                        <TextBlock Grid.Column="8" Text="Статус" Foreground="White" FontWeight="SemiBold"/>
+                        <TextBlock Grid.Column="9" Text="Действия" Foreground="White" FontWeight="SemiBold"/>
+                    </Grid>
+                </Border>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="ClientsList" Padding="0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="{StaticResource BorderColor}" 
+                                        BorderThickness="0,0,0,1"
+                                        Padding="15,8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="40"/>
+                                            <ColumnDefinition Width="120"/>
+                                            <ColumnDefinition Width="120"/>
+                                            <ColumnDefinition Width="120"/>
+                                            <ColumnDefinition Width="100"/>
+                                            <ColumnDefinition Width="150"/>
+                                            <ColumnDefinition Width="150"/>
+                                            <ColumnDefinition Width="100"/>
+                                            <ColumnDefinition Width="100"/>
+                                            <ColumnDefinition Width="150"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Grid.Column="1" 
+                                                   Text="{Binding last_name}" 
+                                                   Foreground="{StaticResource TextPrimary}"
+                                                   VerticalAlignment="Center"
+                                                   FontSize="13"
+                                                   FontWeight="SemiBold"/>
+
+                                        <TextBlock Grid.Column="2" 
+                                                   Text="{Binding fist_name}" 
+                                                   Foreground="{StaticResource TextPrimary}"
+                                                   VerticalAlignment="Center"
+                                                   FontSize="13"/>
+
+                                        <TextBlock Grid.Column="3" 
+                                                   Text="{Binding patronymic}" 
+                                                   Foreground="{StaticResource TextPrimary}"
+                                                   VerticalAlignment="Center"
+                                                   FontSize="13"/>
+
+                                        <TextBlock Grid.Column="4" 
+                                                   Text="{Binding FormattedBirthDate}" 
+                                                   Foreground="{StaticResource TextPrimary}"
+                                                   VerticalAlignment="Center"
+                                                   FontSize="12"
+                                                   HorizontalAlignment="Center"/>
+
+                                        <TextBlock Grid.Column="5" 
+                                                   Text="{Binding ShortPhone}" 
+                                                   Foreground="{StaticResource TextPrimary}"
+                                                   VerticalAlignment="Center"
+                                                   FontSize="12"
+                                                   ToolTip="{Binding phone}"/>
+
+                                        <TextBlock Grid.Column="6" 
+                                                   Text="{Binding ShortEmail}" 
+                                                   Foreground="{StaticResource TextPrimary}"
+                                                   VerticalAlignment="Center"
+                                                   FontSize="12"
+                                                   ToolTip="{Binding email}"/>
+
+                                        <TextBlock Grid.Column="7" 
+                                                   Text="{Binding FormattedRegistrationDate}" 
+                                                   Foreground="{StaticResource TextPrimary}"
+                                                   VerticalAlignment="Center"
+                                                   FontSize="12"
+                                                   HorizontalAlignment="Center"/>
+
+                                        <Border Grid.Column="8" 
+                                                Background="{Binding StatusColor}" 
+                                                CornerRadius="10"
+                                                Padding="5,2"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                Width="70">
+                                            <TextBlock Text="{Binding StatusText}" 
+                                                       Foreground="White" 
+                                                       FontSize="10"
+                                                       FontWeight="SemiBold"
+                                                       HorizontalAlignment="Center"/>
+                                        </Border>
+
+                                        <StackPanel Grid.Column="9" 
+                                                    Orientation="Horizontal" 
+                                                    VerticalAlignment="Center"
+                                                    HorizontalAlignment="Center">
+                                            <Button Content="✏️" 
+                                                    ToolTip="Редактировать"
+                                                    Style="{StaticResource ActionButtonStyle}"
+                                                    Background="Transparent"
+                                                    Foreground="{StaticResource PrimaryColor}"
+                                                    BorderThickness="1"
+                                                    BorderBrush="{StaticResource PrimaryColor}"
+                                                    Click="EditClient_Click"
+                                                    Tag="{Binding ID_client}"/>
+
+                                            <Button Content="🎫"
+                                                    ToolTip="Абонементы"
+                                                    Style="{StaticResource MembershipButtonStyle}"
+                                                    Click="ViewMemberships_Click"
+                                                    Tag="{Binding ID_client}"/>
+
+                                            <Button Content="Удалить" 
+                                                    ToolTip="Удалить" Width="80"
+                                                    Style="{StaticResource DeleteButtonStyle}"
+                                                    Click="DeleteClient_Click"
+                                                    Tag="{Binding ID_client}"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <TextBlock Grid.Row="1" 
+                           x:Name="NoClientsText"
+                           Text="Клиенты не найдены" 
+                           FontSize="16"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Visibility="Collapsed"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

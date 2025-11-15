@@ -1,0 +1,250 @@
+﻿<Page x:Class="Fitness_club.TrainerProfilePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      Title="Профиль тренера"
+      Background="White">
+
+    <Page.Resources>
+        <Style x:Key="HeaderTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#274064"/>
+            <Setter Property="Margin" Value="0,0,0,15"/>
+        </Style>
+
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#333333"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+
+        <Style x:Key="TextBoxStyle" TargetType="TextBox">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="Background" Value="#FAFAFA"/>
+            <Setter Property="Height" Value="35"/>
+        </Style>
+
+        <Style x:Key="ReadOnlyTextBoxStyle" TargetType="TextBox" BasedOn="{StaticResource TextBoxStyle}">
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="Background" Value="#F5F5F5"/>
+            <Setter Property="Foreground" Value="#666666"/>
+        </Style>
+
+        <Style x:Key="PasswordBoxStyle" TargetType="PasswordBox">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="Background" Value="#FAFAFA"/>
+            <Setter Property="Height" Value="35"/>
+        </Style>
+
+        <Style x:Key="ReadOnlyPasswordBoxStyle" TargetType="PasswordBox" BasedOn="{StaticResource PasswordBoxStyle}">
+            <Setter Property="IsEnabled" Value="False"/>
+            <Setter Property="Background" Value="#F5F5F5"/>
+            <Setter Property="Foreground" Value="#666666"/>
+        </Style>
+
+        <Style x:Key="SaveButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#274064"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Width" Value="120"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="CancelButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#6C757D"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Width" Value="120"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="InfoTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontStyle" Value="Italic"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+
+        <Style x:Key="ErrorTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,5,0,0"/>
+        </Style>
+    </Page.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" 
+                       Text="Профиль тренера" 
+                       Style="{StaticResource HeaderTextStyle}"/>
+
+            <Border Grid.Row="1" 
+                    Background="#E3F2FD" 
+                    BorderBrush="#BBDEFB" 
+                    BorderThickness="1" 
+                    CornerRadius="4" 
+                    Padding="15" 
+                    Margin="0,0,0,20">
+                <TextBlock Text="Вы можете изменить только контактные данные. Остальная информация доступна только для просмотра." 
+                           Style="{StaticResource InfoTextStyle}"/>
+            </Border>
+
+            <StackPanel Grid.Row="2" Margin="0,0,0,30">
+                <TextBlock Text="Контактные данные" Style="{StaticResource HeaderTextStyle}"/>
+
+                <StackPanel Margin="0,0,0,15">
+                    <TextBlock Text="Телефон *" Style="{StaticResource LabelStyle}"/>
+                    <TextBox x:Name="txtPhone" 
+                             Style="{StaticResource TextBoxStyle}"
+                             TextChanged="OnFieldTextChanged"/>
+                    <TextBlock x:Name="txtPhoneError" 
+                               Style="{StaticResource ErrorTextStyle}" 
+                               Visibility="Collapsed"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,0,15">
+                    <TextBlock Text="Email *" Style="{StaticResource LabelStyle}"/>
+                    <TextBox x:Name="txtEmail" 
+                             Style="{StaticResource TextBoxStyle}"
+                             TextChanged="OnFieldTextChanged"/>
+                    <TextBlock x:Name="txtEmailError" 
+                               Style="{StaticResource ErrorTextStyle}" 
+                               Visibility="Collapsed"/>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Grid.Row="3" Margin="0,0,0,30">
+                <TextBlock Text="Личная информация (только для просмотра)" Style="{StaticResource HeaderTextStyle}"/>
+
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,0,15">
+                        <TextBlock Text="Фамилия" Style="{StaticResource LabelStyle}"/>
+                        <TextBox x:Name="txtLastName" 
+                                 Style="{StaticResource ReadOnlyTextBoxStyle}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,0,15">
+                        <TextBlock Text="Имя" Style="{StaticResource LabelStyle}"/>
+                        <TextBox x:Name="txtFirstName" 
+                                 Style="{StaticResource ReadOnlyTextBoxStyle}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,0,15">
+                        <TextBlock Text="Отчество" Style="{StaticResource LabelStyle}"/>
+                        <TextBox x:Name="txtPatronymic" 
+                                 Style="{StaticResource ReadOnlyTextBoxStyle}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,0,0,15">
+                        <TextBlock Text="Дата рождения" Style="{StaticResource LabelStyle}"/>
+                        <TextBox x:Name="txtBirthDate" 
+                                 Style="{StaticResource ReadOnlyTextBoxStyle}"/>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,0,15">
+                        <TextBlock Text="Дата приема" Style="{StaticResource LabelStyle}"/>
+                        <TextBox x:Name="txtHireDate" 
+                                 Style="{StaticResource ReadOnlyTextBoxStyle}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Grid.Column="2" Margin="0,0,0,15">
+                        <TextBlock Text="Роль" Style="{StaticResource LabelStyle}"/>
+                        <TextBox x:Name="txtRole" 
+                                 Style="{StaticResource ReadOnlyTextBoxStyle}"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+
+            <StackPanel Grid.Row="4" Margin="0,0,0,30">
+                <TextBlock Text="Учетные данные (только для просмотра)" Style="{StaticResource HeaderTextStyle}"/>
+
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="0,0,0,15">
+                        <TextBlock Text="Логин" Style="{StaticResource LabelStyle}"/>
+                        <TextBox x:Name="txtLogin" 
+                                 Style="{StaticResource ReadOnlyTextBoxStyle}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Margin="0,0,0,15">
+                        <TextBlock Text="Пароль" Style="{StaticResource LabelStyle}"/>
+                        <PasswordBox x:Name="txtPassword" 
+                                     Style="{StaticResource ReadOnlyPasswordBoxStyle}"
+                                     Password="••••••••"/>
+                        <TextBlock Text="Пароль недоступен для просмотра" 
+                                   Style="{StaticResource InfoTextStyle}" 
+                                   Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+            
+            <StackPanel Grid.Row="5" 
+                        Orientation="Horizontal" 
+                        HorizontalAlignment="Left" 
+                        Margin="0,20,0,0">
+                <Button x:Name="btnSave" 
+                        Content="Сохранить" 
+                        Style="{StaticResource SaveButtonStyle}"
+                        Click="BtnSave_Click"
+                        IsEnabled="False"/>
+                <Button x:Name="btnCancel" 
+                        Content="Отмена" 
+                        Style="{StaticResource CancelButtonStyle}"
+                        Click="BtnCancel_Click"
+                        Margin="15,0,0,0"/>
+            </StackPanel>
+
+            <Border Grid.Row="6" 
+                    x:Name="statusBorder" 
+                    Background="Transparent" 
+                    Margin="0,20,0,0" 
+                    Visibility="Collapsed">
+                <TextBlock x:Name="txtStatus" 
+                           FontSize="12" 
+                           FontWeight="SemiBold" 
+                           TextWrapping="Wrap"/>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</Page>

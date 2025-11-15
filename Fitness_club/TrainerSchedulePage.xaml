@@ -1,0 +1,341 @@
+﻿<Page x:Class="Fitness_club.TrainerSchedulePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="600" d:DesignWidth="900"
+      Title="Расписание тренеров">
+
+    <Page.Resources>
+        <SolidColorBrush x:Key="PrimaryColor" Color="#FF274064"/>
+        <SolidColorBrush x:Key="PrimaryLight" Color="#FF3A5A8A"/>
+        <SolidColorBrush x:Key="AccentColor" Color="#FF6B35"/>
+        <SolidColorBrush x:Key="BackgroundPrimary" Color="#F8F9FA"/>
+        <SolidColorBrush x:Key="BackgroundSecondary" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#333333"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#666666"/>
+        <SolidColorBrush x:Key="BorderColor" Color="#E0E0E0"/>
+        <SolidColorBrush x:Key="SuccessColor" Color="#4CAF50"/>
+        <SolidColorBrush x:Key="WarningColor" Color="#FF9800"/>
+        <SolidColorBrush x:Key="ErrorColor" Color="#F44336"/>
+        <SolidColorBrush x:Key="ConflictColor" Color="#F44336"/>
+
+        <Style x:Key="ActionButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryColor}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="15,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource PrimaryLight}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SmallButtonStyle" TargetType="Button" BasedOn="{StaticResource ActionButtonStyle}">
+            <Setter Property="Height" Value="25"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Padding" Value="8,0"/>
+            <Setter Property="Margin" Value="2"/>
+        </Style>
+
+    </Page.Resources>
+
+    <Grid Background="{StaticResource BackgroundPrimary}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" 
+                Background="{StaticResource BackgroundSecondary}" 
+                BorderBrush="{StaticResource BorderColor}"
+                BorderThickness="0,0,0,1"
+                Padding="20,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" 
+                           Text="Расписание тренеров" 
+                           Foreground="{StaticResource TextPrimary}" 
+                           FontSize="20" 
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"/>
+
+                <Button Grid.Column="1" 
+                        Content="Проверить конфликты"
+                        Style="{StaticResource ActionButtonStyle}"
+                        Click="ViewConflictsButton_Click"
+                        Background="{StaticResource WarningColor}"
+                        Margin="0,0,10,0"/>
+
+                <Button Grid.Column="2" 
+                        Content="Обновить" 
+                        Style="{StaticResource ActionButtonStyle}"
+                        Click="RefreshButton_Click"
+                        Background="{StaticResource PrimaryColor}"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1"
+                Background="{StaticResource BackgroundSecondary}"
+                BorderBrush="{StaticResource BorderColor}"
+                BorderThickness="0,0,0,1"
+                Padding="20,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0"
+                           Text="Тренер:"
+                           VerticalAlignment="Center"
+                           Margin="0,0,10,0"
+                           FontWeight="SemiBold"/>
+
+                <ComboBox Grid.Column="1"
+                          x:Name="TrainerFilterComboBox"
+                          Height="35"
+                          Padding="5"
+                          FontSize="14"
+                          DisplayMemberPath="FullName"
+                          SelectionChanged="TrainerFilterComboBox_SelectionChanged"/>
+
+                <TextBlock Grid.Column="2"
+                           Text="Дата:"
+                           VerticalAlignment="Center"
+                           Margin="20,0,10,0"
+                           FontWeight="SemiBold"/>
+
+                <DatePicker Grid.Column="3"
+                            x:Name="DateFilterPicker"
+                            Height="35"
+                            Padding="5"
+                            FontSize="14"
+                            SelectedDateChanged="DateFilterPicker_SelectedDateChanged"/>
+
+                <Button Grid.Column="4"
+                        Content="Очистить"
+                        Click="ClearFiltersButton_Click"
+                        Style="{StaticResource ActionButtonStyle}"
+                        Background="{StaticResource PrimaryColor}"
+                        Margin="20,0,0,0"/>
+
+                <Button Grid.Column="6"
+                        Content="Добавить тренировку"
+                        Click="AddScheduleButton_Click"
+                        Style="{StaticResource ActionButtonStyle}"
+                        Background="{StaticResource SuccessColor}"
+                        Margin="20,0,0,0"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" 
+                Background="{StaticResource BackgroundSecondary}" 
+                Margin="20,10,20,20">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <ScrollViewer Grid.Row="0" 
+                              Grid.RowSpan="2"
+                              HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollBarVisibility="Auto"
+                              Padding="0">
+
+                    <Grid MinWidth="800">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0" 
+                                Background="{StaticResource PrimaryLight}" 
+                                CornerRadius="3,3,0,0"
+                                Padding="15,10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.5*" MinWidth="120" MaxWidth="200"/>
+                                    <ColumnDefinition Width="1.5*" MinWidth="120" MaxWidth="200"/>
+                                    <ColumnDefinition Width="1*" MinWidth="80" MaxWidth="140"/>
+                                    <ColumnDefinition Width="1*" MinWidth="80" MaxWidth="120"/>
+                                    <ColumnDefinition Width="1.2*" MinWidth="100" MaxWidth="150"/>
+                                    <ColumnDefinition Width="1*" MinWidth="80" MaxWidth="140"/>
+                                    <ColumnDefinition Width="1*" MinWidth="80" MaxWidth="100"/>
+                                    <ColumnDefinition Width="1*" MinWidth="80" MaxWidth="120"/>
+                                    <ColumnDefinition Width="1.5*" MinWidth="100" MaxWidth="150"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Column="0" Text="Тренер" Foreground="White" FontWeight="SemiBold"/>
+                                <TextBlock Grid.Column="1" Text="Тип тренировки" Foreground="White" FontWeight="SemiBold"/>
+                                <TextBlock Grid.Column="2" Text="Дата" Foreground="White" FontWeight="SemiBold"/>
+                                <TextBlock Grid.Column="3" Text="Время" Foreground="White" FontWeight="SemiBold"/>
+                                <TextBlock Grid.Column="4" Text="Зал" Foreground="White" FontWeight="SemiBold"/>
+                                <TextBlock Grid.Column="5" Text="Участники" Foreground="White" FontWeight="SemiBold"/>
+                                <TextBlock Grid.Column="6" Text="Статус" Foreground="White" FontWeight="SemiBold"/>
+                                <TextBlock Grid.Column="7" Text="Конфликт" Foreground="White" FontWeight="SemiBold"/>
+                                <TextBlock Grid.Column="8" Text="Действия" Foreground="White" FontWeight="SemiBold"/>
+                            </Grid>
+                        </Border>
+
+                        <ItemsControl Grid.Row="1" 
+                                      x:Name="ScheduleList" 
+                                      Padding="0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{StaticResource BorderColor}" 
+                                            BorderThickness="0,0,0,1"
+                                            Padding="15,10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="1.5*" MinWidth="120" MaxWidth="200"/>
+                                                <ColumnDefinition Width="1.5*" MinWidth="120" MaxWidth="200"/>
+                                                <ColumnDefinition Width="1*" MinWidth="80" MaxWidth="140"/>
+                                                <ColumnDefinition Width="1*" MinWidth="80" MaxWidth="120"/>
+                                                <ColumnDefinition Width="1.2*" MinWidth="100" MaxWidth="150"/>
+                                                <ColumnDefinition Width="1*" MinWidth="80" MaxWidth="140"/>
+                                                <ColumnDefinition Width="1*" MinWidth="80" MaxWidth="100"/>
+                                                <ColumnDefinition Width="1*" MinWidth="80" MaxWidth="120"/>
+                                                <ColumnDefinition Width="1.5*" MinWidth="100" MaxWidth="150"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <TextBlock Grid.Column="0" 
+                                                       Text="{Binding TrainerName}" 
+                                                       Foreground="{StaticResource TextPrimary}"
+                                                       VerticalAlignment="Center"
+                                                       FontSize="12"
+                                                       TextTrimming="CharacterEllipsis"/>
+
+                                            <TextBlock Grid.Column="1" 
+                                                       Text="{Binding WorkoutTypeName}" 
+                                                       Foreground="{StaticResource TextPrimary}"
+                                                       VerticalAlignment="Center"
+                                                       FontSize="12"
+                                                       TextTrimming="CharacterEllipsis"/>
+
+                                            <TextBlock Grid.Column="2" 
+                                                       Text="{Binding FormattedDate}" 
+                                                       Foreground="{StaticResource TextPrimary}"
+                                                       VerticalAlignment="Center"
+                                                       FontSize="11"
+                                                       HorizontalAlignment="Center"
+                                                       TextTrimming="CharacterEllipsis"/>
+
+                                            <TextBlock Grid.Column="3" 
+                                                       Text="{Binding TimeRange}" 
+                                                       Foreground="{StaticResource TextPrimary}"
+                                                       VerticalAlignment="Center"
+                                                       FontSize="11"
+                                                       HorizontalAlignment="Center"
+                                                       TextTrimming="CharacterEllipsis"/>
+
+                                            <TextBlock Grid.Column="4" 
+                                                       Text="{Binding RoomName}" 
+                                                       Foreground="{StaticResource TextPrimary}"
+                                                       VerticalAlignment="Center"
+                                                       FontSize="11"
+                                                       HorizontalAlignment="Center"
+                                                       TextTrimming="CharacterEllipsis"/>
+
+                                            <TextBlock Grid.Column="5" 
+                                                       Text="{Binding ParticipantsInfo}" 
+                                                       Foreground="{StaticResource TextPrimary}"
+                                                       VerticalAlignment="Center"
+                                                       FontSize="11"
+                                                       HorizontalAlignment="Center"
+                                                       FontWeight="SemiBold"
+                                                       TextTrimming="CharacterEllipsis"/>
+
+                                            <Border Grid.Column="6" 
+                                                    Background="{Binding StatusColor}" 
+                                                    CornerRadius="10"
+                                                    Padding="5,2"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    MinWidth="60">
+                                                <TextBlock Text="{Binding StatusText}" 
+                                                           Foreground="White" 
+                                                           FontSize="10"
+                                                           FontWeight="SemiBold"
+                                                           HorizontalAlignment="Center"
+                                                           TextTrimming="CharacterEllipsis"/>
+                                            </Border>
+
+                                            <Border Grid.Column="7" 
+                                                    Background="{Binding ConflictColor}" 
+                                                    CornerRadius="10"
+                                                    Padding="5,2"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    MinWidth="60">
+                                                <TextBlock Text="{Binding ConflictInfo}" 
+                                                           Foreground="White" 
+                                                           FontSize="10"
+                                                           FontWeight="SemiBold"
+                                                           HorizontalAlignment="Center"
+                                                           TextTrimming="CharacterEllipsis"/>
+                                            </Border>
+
+                                            <StackPanel Grid.Column="8" 
+                                                        Orientation="Horizontal" 
+                                                        HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center">
+                                                <Button Content="✏️" 
+                                                        ToolTip="Редактировать"
+                                                        Style="{StaticResource SmallButtonStyle}"
+                                                        Background="{StaticResource PrimaryColor}"
+                                                        Click="EditScheduleButton_Click"/>
+                                                <Button Content="Удалить" 
+                                                        ToolTip="Удалить" Width="80" 
+                                                        Style="{StaticResource SmallButtonStyle}"
+                                                        Background="{StaticResource ErrorColor}"
+                                                        Click="DeleteScheduleButton_Click"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </ScrollViewer>
+
+                <TextBlock Grid.Row="1" 
+                           x:Name="NoScheduleText"
+                           Text="Расписание не найдено" 
+                           FontSize="14"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Visibility="Collapsed"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>
